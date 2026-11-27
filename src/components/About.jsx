@@ -67,7 +67,7 @@ export default function About() {
                   Resistente
                 </div>
                 <p className="text-[11px] text-gray-400">
-                  Acrílico cast premium projetado para balcões de alto fluxo.
+                  Polímero técnico em impressão 3D projetado para balcões de alto fluxo.
                 </p>
               </div>
             </div>
@@ -110,15 +110,15 @@ export default function About() {
                   <div className="p-3.5 rounded-xl bg-[#181818] border border-white/5 flex items-center justify-between">
                     <div className="flex items-center gap-3">
                       <Layers className="w-4 h-4 text-[#B9F227]" />
-                      <span className="text-xs font-medium text-white">Acrílico High-Gloss 3mm</span>
+                      <span className="text-xs font-medium text-white">Impressão 3D Texturizada PEI</span>
                     </div>
-                    <span className="text-[10px] font-mono text-gray-400">Físico</span>
+                    <span className="text-[10px] font-mono text-gray-400">Estrutura</span>
                   </div>
 
                   <div className="p-3.5 rounded-xl bg-[#181818] border border-[#B9F227]/30 flex items-center justify-between shadow-sm">
                     <div className="flex items-center gap-3">
                       <Wifi className="w-4 h-4 text-[#B9F227]" />
-                      <span className="text-xs font-medium text-white">Microchip NTAG Integrado</span>
+                      <span className="text-xs font-medium text-white">Sensor NFC Embutido</span>
                     </div>
                     <span className="text-[10px] font-mono text-[#B9F227] font-semibold">13.56 MHz</span>
                   </div>

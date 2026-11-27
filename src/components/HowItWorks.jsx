@@ -1,5 +1,5 @@
 import React from 'react';
-import { Smartphone, CheckCircle, Radio, Sparkles, ArrowRight } from 'lucide-react';
+import { Smartphone, CheckCircle, Radio, Sparkles, ArrowRight, Zap, Search, Touchpad } from 'lucide-react';
 
 export default function HowItWorks() {
   const steps = [
@@ -7,13 +7,12 @@ export default function HowItWorks() {
       step: '01',
       title: 'Aproxime o celular',
       description: 'Basta encostar seu smartphone na plaquinha NFC.',
-      detail: 'Sem abrir a câmera, sem escanear QR Code e sem instalar aplicativos.',
+      detail: 'Sem abrir câmera, sem escanear QR Code e sem instalar aplicativos.',
       // Ilustração Minimalista SVG 1
       renderVisual: () => (
-        <div className="relative w-full h-44 flex items-center justify-center">
-          {/* Base / Plaquinha */}
+        <div className="relative w-full h-40 flex items-center justify-center">
+          {/* Base / Plaquinha 3D */}
           <div className="relative">
-            {/* Placa em perspectiva */}
             <div className="w-24 h-28 bg-[#151515] rounded-xl border border-black/10 shadow-lg flex flex-col items-center justify-between p-3 transform -rotate-3 transition-transform group-hover:rotate-0 duration-300">
               <div className="w-4 h-1 bg-white/20 rounded-full" />
               <div className="w-8 h-8 rounded-full bg-[#B9F227]/20 border border-[#B9F227]/50 flex items-center justify-center text-[#B9F227]">
@@ -23,7 +22,6 @@ export default function HowItWorks() {
                 Toca Aí!
               </div>
             </div>
-
             {/* Ondas NFC sutis */}
             <div className="absolute -top-3 -right-3 w-10 h-10 border-2 border-[#B9F227] rounded-full animate-ping opacity-40 pointer-events-none" />
           </div>
@@ -49,16 +47,13 @@ export default function HowItWorks() {
       detail: 'Uma notificação nativa surge no topo da tela do cliente imediatamente.',
       // Ilustração Minimalista SVG 2
       renderVisual: () => (
-        <div className="relative w-full h-44 flex items-center justify-center">
-          {/* Smartphone com tela de ação */}
-          <div className="w-28 h-40 bg-[#0d0d0d] rounded-2xl border-2 border-black/90 shadow-2xl p-2.5 flex flex-col justify-between transition-transform group-hover:scale-105 duration-300">
-            {/* Topo do celular */}
+        <div className="relative w-full h-40 flex items-center justify-center">
+          <div className="w-28 h-36 bg-[#0d0d0d] rounded-2xl border-2 border-black/90 shadow-2xl p-2.5 flex flex-col justify-between transition-transform group-hover:scale-105 duration-300">
             <div className="flex items-center justify-between text-[7px] text-gray-400 border-b border-white/10 pb-1">
               <span>12:45</span>
               <div className="w-2 h-1 bg-[#B9F227] rounded-sm" />
             </div>
 
-            {/* Pop-up de Notificação NFC Nativa */}
             <div className="my-auto space-y-1.5">
               <div className="p-1.5 rounded-lg bg-[#1c1c1c] border border-[#B9F227]/40 flex items-center gap-1.5 shadow-sm">
                 <div className="w-3.5 h-3.5 rounded bg-[#B9F227] flex items-center justify-center text-[8px] font-bold text-black">
@@ -79,7 +74,6 @@ export default function HowItWorks() {
               </div>
             </div>
 
-            {/* Botão Home do celular */}
             <div className="w-8 h-1 bg-white/30 rounded-full mx-auto" />
           </div>
         </div>
@@ -92,11 +86,10 @@ export default function HowItWorks() {
       detail: 'O cliente avalia, segue ou envia mensagem antes de sair do seu balcão.',
       // Ilustração Minimalista SVG 3
       renderVisual: () => (
-        <div className="relative w-full h-44 flex items-center justify-center">
-          {/* Card de Confirmação com Estrelas */}
-          <div className="w-48 p-4 rounded-2xl bg-white border border-gray-200 shadow-xl flex flex-col items-center text-center transition-transform group-hover:scale-105 duration-300">
-            <div className="w-10 h-10 rounded-full bg-[#B9F227] flex items-center justify-center text-black mb-2 shadow-sm">
-              <CheckCircle className="w-6 h-6 stroke-[2.5]" />
+        <div className="relative w-full h-40 flex items-center justify-center">
+          <div className="w-44 p-3.5 rounded-2xl bg-white border border-gray-200 shadow-xl flex flex-col items-center text-center transition-transform group-hover:scale-105 duration-300">
+            <div className="w-9 h-9 rounded-full bg-[#B9F227] flex items-center justify-center text-black mb-1.5 shadow-sm">
+              <CheckCircle className="w-5 h-5 stroke-[2.5]" />
             </div>
             <div className="text-xs font-display font-bold text-gray-900 mb-0.5">
               Avaliação 5 Estrelas
@@ -132,7 +125,7 @@ export default function HowItWorks() {
         </div>
 
         {/* Grade de 3 Etapas com Ilustrações Minimalistas */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16">
           {steps.map((item, index) => (
             <div
               key={item.step}
@@ -175,6 +168,59 @@ export default function HowItWorks() {
               </div>
             </div>
           ))}
+        </div>
+
+        {/* DEMONSTRAÇÃO REAL: ANTES VS DEPOIS COM FOTO REAL */}
+        <div className="rounded-3xl bg-white border border-gray-200 shadow-xl p-8 sm:p-12 overflow-hidden">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+            
+            {/* Imagem Real de Demonstração */}
+            <div className="lg:col-span-6 flex justify-center">
+              <div className="relative rounded-2xl overflow-hidden shadow-lg border border-gray-200 max-w-md w-full">
+                <img
+                  src="/images/funcionamento-google-antes-depois.jpg"
+                  alt="Demonstração prática: Antes vs Depois com a Plaquinha NFC Google"
+                  className="w-full h-auto object-cover"
+                />
+              </div>
+            </div>
+
+            {/* Explicação da Solução Prática */}
+            <div className="lg:col-span-6 space-y-6">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#B9F227]/30 text-gray-900 text-xs font-bold uppercase tracking-wider">
+                <Zap className="w-3.5 h-3.5 fill-black" />
+                Comparativo Prático
+              </div>
+
+              <h3 className="text-2xl sm:text-3xl font-display font-bold text-gray-900 tracking-tight leading-tight">
+                A Diferença Entre Perder uma Avaliação e Ganhar 5 Estrelas
+              </h3>
+
+              <div className="space-y-4">
+                <div className="p-4 rounded-xl bg-red-50 border border-red-200">
+                  <div className="flex items-center gap-2 text-xs font-bold uppercase text-red-700 tracking-wider mb-1">
+                    <Search className="w-3.5 h-3.5" />
+                    Como era Antes (Sem NFC)
+                  </div>
+                  <p className="text-xs sm:text-sm text-gray-700">
+                    O cliente precisava abrir o navegador, digitar o nome da sua empresa no Google, achar a localização certa e encontrar o botão de avaliar. Resultado: 90% desistiam no caminho.
+                  </p>
+                </div>
+
+                <div className="p-4 rounded-xl bg-[#B9F227]/20 border border-[#B9F227]">
+                  <div className="flex items-center gap-2 text-xs font-bold uppercase text-gray-900 tracking-wider mb-1">
+                    <Touchpad className="w-3.5 h-3.5" />
+                    Como é Agora (Com a Plaquinha Toca Aí!)
+                  </div>
+                  <p className="text-xs sm:text-sm text-gray-900 font-medium">
+                    Basta aproximar o celular da plaquinha no balcão e a página de avaliação 5 estrelas é aberta automaticamente na tela do cliente. Rápido, profissional e sem atrito!
+                  </p>
+                </div>
+              </div>
+
+            </div>
+
+          </div>
         </div>
 
       </div>

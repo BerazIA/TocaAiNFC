@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import Header from './components/Header.jsx';
 import Hero from './components/Hero.jsx';
+import ProductCatalog from './components/ProductCatalog.jsx';
 import Solutions from './components/Solutions.jsx';
 import HowItWorks from './components/HowItWorks.jsx';
 import Applications from './components/Applications.jsx';
@@ -22,16 +23,19 @@ export default function App() {
 
       {/* Conteúdo Principal da Landing Page */}
       <main className="flex-grow">
-        {/* Seção 02: Hero */}
+        {/* Seção 02: Hero com as Plaquinhas 3D e seletor */}
         <Hero onOpenContact={openContact} />
+
+        {/* Seção Catálogo das Plaquinhas 3D (Google, WhatsApp, Instagram e Dimensões) */}
+        <ProductCatalog onOpenContact={openContact} />
 
         {/* Seção 03: Soluções */}
         <Solutions onOpenContact={openContact} />
 
-        {/* Seção 04: Como Funciona */}
+        {/* Seção 04: Como Funciona (com comparativo Antes vs Depois real) */}
         <HowItWorks />
 
-        {/* Seção 05: Aplicações */}
+        {/* Seção 05: Aplicações nos Negócios */}
         <Applications onOpenContact={openContact} />
 
         {/* Seção 06: Sobre a Toca Aí! */}

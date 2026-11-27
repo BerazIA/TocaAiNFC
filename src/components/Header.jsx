@@ -14,6 +14,7 @@ export default function Header({ onOpenContact }) {
   }, []);
 
   const navLinks = [
+    { name: 'Modelos 3D', href: '#modelos' },
     { name: 'Soluções', href: '#solucoes' },
     { name: 'Como funciona', href: '#como-funciona' },
     { name: 'Aplicações', href: '#aplicacoes' },

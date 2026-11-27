@@ -38,6 +38,11 @@ export default function Footer({ onOpenContact }) {
             </div>
             <ul className="space-y-2.5 text-sm text-gray-400">
               <li>
+                <a href="#modelos" className="hover:text-[#B9F227] transition-colors">
+                  Modelos 3D (Google, WhatsApp, Instagram)
+                </a>
+              </li>
+              <li>
                 <a href="#solucoes" className="hover:text-[#B9F227] transition-colors">
                   Soluções NFC
                 </a>
