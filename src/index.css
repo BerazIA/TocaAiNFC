@@ -1,0 +1,110 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-black: #080808;
+  --color-brand-dark: #111111;
+  --color-brand-surface: #161616;
+  --color-brand-surface-elevated: #202020;
+  --color-brand-border: rgba(255, 255, 255, 0.08);
+  --color-brand-border-hover: rgba(185, 242, 39, 0.35);
+  --color-brand-lime: #B9F227;
+  --color-brand-lime-hover: #a3db1d;
+  --color-brand-lime-glow: rgba(185, 242, 39, 0.2);
+  --color-brand-gray: #777777;
+  --color-brand-gray-light: #B0B0B0;
+  --font-display: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+/* Custom Utilities and Animations */
+@layer utilities {
+  .font-display {
+    font-family: var(--font-display);
+  }
+  .font-sans {
+    font-family: var(--font-sans);
+  }
+}
+
+/* Glassmorphism & Glow styles */
+.glass-panel {
+  background: rgba(17, 17, 17, 0.7);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.glass-panel-lime {
+  background: rgba(22, 22, 22, 0.85);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(185, 242, 39, 0.2);
+  box-shadow: 0 0 30px rgba(185, 242, 39, 0.06);
+}
+
+.lime-glow-subtle {
+  box-shadow: 0 0 25px rgba(185, 242, 39, 0.15);
+}
+
+.lime-glow-button {
+  box-shadow: 0 0 20px rgba(185, 242, 39, 0.25);
+}
+
+.lime-glow-button:hover {
+  box-shadow: 0 0 30px rgba(185, 242, 39, 0.45);
+}
+
+/* NFC Pulsing Waves Animation */
+@keyframes nfcPulse {
+  0% {
+    transform: scale(0.85);
+    opacity: 0.9;
+  }
+  50% {
+    opacity: 0.4;
+  }
+  100% {
+    transform: scale(1.6);
+    opacity: 0;
+  }
+}
+
+.animate-nfc-wave-1 {
+  animation: nfcPulse 3s cubic-bezier(0.2, 0.8, 0.2, 1) infinite;
+}
+
+.animate-nfc-wave-2 {
+  animation: nfcPulse 3s cubic-bezier(0.2, 0.8, 0.2, 1) 0.8s infinite;
+}
+
+.animate-nfc-wave-3 {
+  animation: nfcPulse 3s cubic-bezier(0.2, 0.8, 0.2, 1) 1.6s infinite;
+}
+
+/* Subtle float animation */
+@keyframes gentleFloat {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+.animate-gentle-float {
+  animation: gentleFloat 6s ease-in-out infinite;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #080808;
+}
+::-webkit-scrollbar-thumb {
+  background: #222;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #B9F227;
+}
