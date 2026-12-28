@@ -2,6 +2,8 @@
 
 Kit open source em português para criar a página que uma plaquinha NFC abre no celular do cliente de um pequeno negócio local.
 
+**Prévia no ar:** [página inicial do kit](https://berazia.github.io/TocaAiNFC/) · [página da Barbearia Exemplo](https://berazia.github.io/TocaAiNFC/#/negocio)
+
 O cliente encosta o celular na plaquinha e cai numa página simples, feita para celular, com:
 
 - botão para avaliar o negócio no Google;
