@@ -1,42 +1,34 @@
 import React from 'react';
-import { ArrowUpRight, MessageCircle } from 'lucide-react';
+import { ArrowRight, Code } from 'lucide-react';
 
-export default function FinalCTA({ onOpenContact }) {
+export default function FinalCTA() {
   return (
-    <section className="relative py-20 sm:py-28 bg-[#B9F227] text-[#080808] overflow-hidden">
-      {/* Elementos geométricos decorativos em preto sutil */}
-      <div className="absolute -right-20 -top-20 w-80 h-80 rounded-full border-[30px] border-black/[0.06] pointer-events-none" />
-      <div className="absolute -left-20 -bottom-20 w-96 h-96 rounded-full border-[40px] border-black/[0.04] pointer-events-none" />
-      
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="max-w-4xl mx-auto text-center">
-          
-          {/* Título Preto */}
-          <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-display font-bold text-[#080808] tracking-tight leading-[1.08] mb-6">
-            Seu negócio merece essa conexão.
-          </h2>
-
-          {/* Texto */}
-          <p className="text-base sm:text-xl text-[#080808]/85 font-medium max-w-2xl mx-auto leading-relaxed mb-10">
-            Descubra como a tecnologia NFC pode transformar a experiência dos seus clientes.
-          </p>
-
-          {/* Botão Preto */}
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-            <button
-              onClick={onOpenContact}
-              className="group inline-flex items-center justify-center gap-3 px-9 py-5 rounded-2xl bg-[#080808] text-white hover:bg-[#1a1a1a] font-display font-bold text-base tracking-wide transition-all duration-300 shadow-2xl hover:shadow-black/30 active:scale-[0.98]"
-            >
-              <MessageCircle className="w-5 h-5 text-[#B9F227]" />
-              <span>Fale com a Toca Aí!</span>
-              <ArrowUpRight className="w-5 h-5 text-[#B9F227] transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1" />
-            </button>
-          </div>
-
-          <p className="mt-4 text-xs font-medium text-[#080808]/70">
-            Atendimento imediato • Sem taxa de mensalidade • Envio para todo o Brasil
-          </p>
-
+    <section className="mx-auto max-w-6xl px-5 pb-20">
+      <div className="rounded-[2rem] bg-[#B9F227] px-7 py-12 text-center text-[#080808] sm:px-10">
+        <h2 className="mx-auto max-w-2xl font-display text-3xl font-bold sm:text-4xl">
+          Veja a página que o cliente abre ao encostar o celular.
+        </h2>
+        <p className="mx-auto mt-3 max-w-xl text-[#080808]/75">
+          O exemplo usa um negócio fictício. No seu uso, basta trocar a configuração pelos dados
+          reais da loja.
+        </p>
+        <div className="mt-8 flex flex-wrap justify-center gap-3">
+          <a
+            href="#/negocio"
+            className="inline-flex items-center gap-2 rounded-full bg-[#080808] px-6 py-3 font-semibold text-white transition hover:bg-[#1C1C1C]"
+          >
+            Abrir exemplo
+            <ArrowRight size={18} aria-hidden="true" />
+          </a>
+          <a
+            href="https://github.com/BerazIA/TocaAiNFC"
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex items-center gap-2 rounded-full border border-[#080808]/30 px-6 py-3 font-semibold transition hover:bg-[#080808]/10"
+          >
+            <Code size={18} aria-hidden="true" />
+            Ver no GitHub
+          </a>
         </div>
       </div>
     </section>

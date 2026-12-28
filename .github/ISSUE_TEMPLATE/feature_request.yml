@@ -1,0 +1,22 @@
+name: Sugerir uma melhoria
+description: Uma ideia para o kit ficar mais útil
+title: "[Ideia] "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problema
+    attributes:
+      label: Qual problema essa ideia resolve?
+      description: Conte a situação real, sem dados de clientes.
+    validations:
+      required: true
+  - type: textarea
+    id: ideia
+    attributes:
+      label: Como você imagina a solução?
+    validations:
+      required: true
+  - type: textarea
+    id: alternativas
+    attributes:
+      label: Você já tentou outra forma de resolver?

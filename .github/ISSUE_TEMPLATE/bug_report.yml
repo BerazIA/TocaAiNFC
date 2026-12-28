@@ -1,0 +1,38 @@
+name: Relatar um problema
+description: Algo não funcionou como esperado
+title: "[Problema] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Obrigado pelo relato. Não cole dados reais de clientes nem números pessoais.
+  - type: textarea
+    id: problema
+    attributes:
+      label: O que aconteceu?
+      description: Descreva o problema com suas palavras.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduzir
+    attributes:
+      label: Como reproduzir?
+      description: Liste os passos, do começo até o problema aparecer.
+      placeholder: |
+        1. Abri a página...
+        2. Toquei em...
+        3. Aconteceu...
+    validations:
+      required: true
+  - type: textarea
+    id: esperado
+    attributes:
+      label: O que você esperava que acontecesse?
+    validations:
+      required: true
+  - type: input
+    id: aparelho
+    attributes:
+      label: Aparelho e navegador
+      description: Exemplo, iPhone 13 com Safari, ou Galaxy A54 com Chrome.

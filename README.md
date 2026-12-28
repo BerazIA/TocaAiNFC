@@ -1,78 +1,141 @@
-# Toca Aí! — Landing Page Institucional & Comercial
+# TocaAi NFC Kit
 
-> **Tecnologia que aproxima.**  
-> Landing page de alto padrão para a marca **Toca Aí!**, empresa de tecnologia especializada em soluções NFC inteligentes para conexões físicas e digitais de negócios.
+Kit open source em português para criar a página que uma plaquinha NFC abre no celular do cliente de um pequeno negócio local.
 
----
+O cliente encosta o celular na plaquinha e cai numa página simples, feita para celular, com:
 
-## ⚡ Sobre o Projeto
+- botão para avaliar o negócio no Google;
+- WhatsApp com mensagem inicial pronta;
+- link para o Instagram;
+- rota até o negócio no Google Maps;
+- botão para compartilhar a página.
 
-A **Toca Aí!** nasceu com o propósito de transformar tecnologias em soluções simples, práticas e acessíveis. Este projeto apresenta a presença digital da marca com design editorial e de e-commerce premium, combinando tecnologia de ponta, animações refinadas e alto contraste.
+A página de exemplo usa um negócio fictício, a **Barbearia Exemplo**. Nenhum dado de cliente real faz parte deste repositório.
 
----
+## Por que este projeto existe
 
-## 🎨 Identidade Visual e Paleta de Cores
+O kit nasceu de uma operação real de plaquinhas NFC para pequenos negócios no interior de São Paulo. No balcão, o problema quase nunca é a tecnologia. É o cliente não saber onde tocar, o dono não ter uma página simples para divulgar e cada fornecedor entregar um link fechado, difícil de trocar depois.
 
-- **Preto Profundo (`#080808`):** Fundo predominante cinematográfico.
-- **Preto Secundário (`#111111` / `#161616`):** Painéis e cards elevados.
-- **Verde-Lima (`#B9F227`):** Destaque visual em botões, ícones, ondas NFC e badges.
-- **Branco (`#FFFFFF`):** Tipografia de contraste e fundo da seção *Como funciona*.
-- **Cinza (`#777777` / `#B0B0B0`):** Textos de apoio e legendas técnicas.
+Aqui, a página é do negócio. Se o WhatsApp, o Instagram ou o link do Google mudar, basta editar a configuração e publicar de novo. A plaquinha continua a mesma.
 
-### Tipografia
-- **Títulos e Destaques:** Space Grotesk (600, 700, 800)
-- **Textos e Interface:** Inter (300, 400, 500, 600)
+## Como funciona
 
----
+O projeto tem duas telas, sem precisar de servidor ou banco de dados:
 
-## 🚀 Estrutura da Landing Page
+- `#/` apresenta o kit e explica como usar;
+- `#/negocio` é a página do negócio, que deve ser gravada na tag NFC.
 
-1. **Header:** Fixo com blur translúcido, logo vetorial Toca Aí!, navegação com microinterações e botão *Fale conosco*. Menu mobile com drawer animado.
-2. **Hero:** Apresentação da proposta de valor, botões com rolagem suave, badges técnicos e composição visual realista da plaquinha NFC de acrílico preto com smartphone e ondas luminosas.
-3. **Soluções:** 4 cards com ícones lineares em verde-lima para Avaliações no Google, Redes sociais, WhatsApp e Links personalizados.
-4. **Como Funciona:** Seção editorial de fundo claro contrastante, detalhando os 3 passos (*Aproxime o celular*, *Escolha o que fazer*, *Pronto!*) com ilustrações minimalistas.
-5. **Aplicações:** Cards com fotografia comercial imersiva para Barbearias, Academias, Restaurantes e Lojas com zoom sutil no hover.
-6. **Sobre a Toca Aí!:** Composição assimétrica institucional com manifesto oficial e infográfico dos componentes NFC.
-7. **CTA Final:** Faixa vibrante em verde-lima (#B9F227) de alta conversão.
-8. **Footer:** Fundo preto, logo oficial, slogan, links de navegação, redes sociais (Instagram, TikTok, WhatsApp) e direitos reservados.
-9. **Modal de Atendimento:** Interface acessível para direcionamento direto e estruturado ao WhatsApp.
+Exemplo de URL para gravar na plaquinha:
 
----
+```text
+https://seu-site.example/#/negocio
+```
 
-## 🛠️ Tecnologias Utilizadas
+## Começando
 
-- [React 19](https://react.dev/)
-- [Vite 8](https://vite.dev/)
-- [Tailwind CSS v4](https://tailwindcss.com/)
-- [Lucide Icons](https://lucide.dev/)
-- [Sharp](https://sharp.pixelplumbing.com/) (otimização de assets e recorte da logo original)
+Pré-requisitos: Node.js 20 ou mais novo.
 
----
+```bash
+git clone https://github.com/BerazIA/TocaAiNFC.git
+cd TocaAiNFC
+npm install
+npm run dev
+```
 
-## 📦 Como Rodar Localmente
+Abra o endereço mostrado no terminal e acesse `#/negocio` para ver a página de exemplo.
 
-1. **Clone o repositório:**
-   ```bash
-   git clone https://github.com/SEU_USUARIO/toca-ai-nfc.git
-   cd toca-ai-nfc
-   ```
+## Configurando o seu negócio
 
-2. **Instale as dependências:**
-   ```bash
-   npm install
-   ```
+Edite [`src/business.config.js`](src/business.config.js). É o único arquivo que você precisa mexer para usar o kit.
 
-3. **Inicie o servidor de desenvolvimento:**
-   ```bash
-   npm run dev
-   ```
+| Campo | O que colocar |
+| --- | --- |
+| `example` | `false` quando os dados forem reais |
+| `name` | Nome do negócio |
+| `tagline` | Frase curta sobre a loja |
+| `city` | Cidade e estado, ou o endereço resumido |
+| `hours` | Horário de funcionamento |
+| `logoText` | Iniciais mostradas no círculo da página |
+| `colors` | Cores da página, em hexadecimal |
+| `links.googleReview` | Link direto para avaliar no Google |
+| `links.whatsapp` | Número com código do país e DDD, só dígitos |
+| `links.whatsappMessage` | Mensagem inicial da conversa |
+| `links.instagram` | Usuário do Instagram, sem o `@` |
+| `links.mapsQuery` | Nome ou endereço usado para abrir a rota |
 
-4. **Para gerar a versão otimizada de produção:**
-   ```bash
-   npm run build
-   npm run preview
-   ```
+Se algum link não fizer sentido para o seu negócio, deixe o campo vazio. O botão correspondente some da página.
 
----
+Na pasta [`examples`](examples) há configurações fictícias para barbearia, loja, restaurante e prestador de serviço. Copie a mais parecida com o seu negócio e troque os dados.
 
-© 2026 Toca Aí!. Todos os direitos reservados.
+Antes de publicar, confira a configuração:
+
+```bash
+npm run check
+```
+
+O comando avisa se o WhatsApp ou o Instagram de exemplo continuarem na página.
+
+## Publicando
+
+Gere a versão de produção:
+
+```bash
+npm run build
+```
+
+A pasta `dist` pode ser publicada em qualquer hospedagem de site estático, como Netlify, Vercel ou GitHub Pages. Depois de publicar, abra a URL final no celular e teste todos os botões antes de gravar a plaquinha.
+
+## Gravando a plaquinha NFC
+
+O passo a passo, com cuidados para não travar a tag antes da hora, está em [`docs/guia-gravar-nfc.md`](docs/guia-gravar-nfc.md).
+
+Resumo: grave na tag a URL pública terminando em `#/negocio`, teste em Android e iPhone, confira cada botão e só trave a tag se tiver certeza de que não vai precisar regravar.
+
+## Testes
+
+```bash
+npm test
+npm run check
+npm run build
+```
+
+Os testes cobrem a montagem dos links de WhatsApp, Instagram e Maps, a validação da configuração e a remoção de botões sem link.
+
+## Estrutura do projeto
+
+```text
+src/
+  business.config.js      dados do negócio exibido na página
+  lib/links.js            montagem e validação dos links
+  components/
+    BusinessPage.jsx      página aberta pela plaquinha
+    Hero.jsx              apresentação do kit
+    HowItWorks.jsx        passo a passo de uso
+examples/                 configurações fictícias por segmento
+docs/guia-gravar-nfc.md   guia de gravação da tag NFC
+tests/                    testes automatizados
+```
+
+## Roadmap
+
+- [ ] Permitir usar uma imagem de logo própria pela configuração
+- [ ] Adicionar exemplos de página para clínica, academia e pet shop
+- [ ] Criar uma arte simples e imprimível para acompanhar a plaquinha
+- [ ] Documentar a publicação passo a passo no Netlify e no GitHub Pages
+- [ ] Adicionar opção de link personalizado, como cardápio ou catálogo
+
+Sugestões são bem-vindas nas issues. Se você usa o kit em um negócio real, conte como foi. Esse retorno ajuda a decidir o que construir depois.
+
+## Contribuindo
+
+Leia o [`CONTRIBUTING.md`](CONTRIBUTING.md). Correções de texto, novos exemplos de segmento e melhorias de acessibilidade são ótimos primeiros passos.
+
+Por favor, não envie dados reais de clientes, números pessoais ou links de negócios sem autorização do dono.
+
+## Licença e marcas
+
+O código deste projeto está sob a licença [MIT](LICENSE).
+
+Arquivos antigos de marca e fotografia que ainda existam no histórico ou em pastas de imagens não fazem parte do kit e não estão cobertos pela licença MIT. Veja o [`NOTICE.md`](NOTICE.md).
+
+Google, WhatsApp e Instagram são marcas de seus respectivos donos. Este projeto não é afiliado a essas empresas. Peça avaliações com honestidade, sem comprar, trocar ou pressionar o cliente.
